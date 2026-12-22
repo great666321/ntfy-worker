@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>ntfy test</title><h1>ntfy test</h1><pre id=o>publishing...</pre><script>
+const t='great666321-8f3k2x';
+(async()=>{const r=await fetch('/'+t,{method:'POST',headers:{Title:'Test'},body:'Hello from ntfy666321 '+new Date().toISOString()});document.getElementById('o').textContent='POST '+r.status+' '+await r.text();const p=await fetch('/'+t+'/json?poll=1&since=all');document.getElementById('o').textContent+='\nPOLL '+p.status+'\n'+await p.text();})();
+</script>
