@@ -1,0 +1,14 @@
+name = "ntfy666"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ntfy666"
+database_id = "57afb816-6db3-4858-a26d-b81f75458054"
+
+
+
+
+
+
