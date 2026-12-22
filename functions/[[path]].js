@@ -8,6 +8,7 @@ async function fetchMsgs(db,topics,after){const r=await db.prepare(`SELECT data,
 function json(o,s=200){return new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','access-control-allow-origin':'*'}});}
 export async function onRequest(ctx){
  const {request:req,env}=ctx;const url=new URL(req.url);const parts=url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+if(parts[0]&&parts[0].includes('.'))return ctx.next();
  if(req.method==='OPTIONS')return new Response(null,{headers:{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,PUT,OPTIONS','access-control-allow-headers':'*'}});
  if(parts.length===0&&req.method==='GET')return new Response('ntfy-compatible server (Cloudflare Pages + D1)\n',{headers:{'content-type':'text/plain'}});
  if((parts.join('/')==='v1/health'||parts[0]==='healthz')&&req.method==='GET')return json({healthy:true});
